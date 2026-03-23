@@ -1,0 +1,15 @@
+{
+  "name": "proxylens",
+  "version": "1.0.0",
+  "description": "Simple Node.js reverse proxy that forwards requests to a target server.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node start.js",
+    "start:proxy": "node server.js",
+    "start:observer": "node observer-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
