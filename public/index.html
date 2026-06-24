@@ -1,13 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ProxyLens</title>
+    <link rel="icon" type="image/x-icon" href="logo.svg" />
     <script>
       (function () {
         const storedTheme = localStorage.getItem("proxy-observer-theme");
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
         const theme = storedTheme || (prefersDark ? "dark" : "light");
         document.documentElement.dataset.theme = theme;
       })();
@@ -40,14 +43,34 @@
                 />
               </svg>
             </span>
-            <input id="search" class="input search-input" type="search" placeholder="Path, method, header, body, status..." />
-            <button id="clear-search" class="clear-search hidden" type="button" aria-label="Clear search">Clear</button>
+            <input
+              id="search"
+              class="input search-input"
+              type="search"
+              placeholder="Path, method, header, body, status..."
+            />
+            <button
+              id="clear-search"
+              class="clear-search hidden"
+              type="button"
+              aria-label="Clear search"
+            >
+              Clear
+            </button>
           </div>
         </div>
 
         <div class="filter-bar">
-          <button id="traffic-filter-all" class="filter-chip active" type="button">All Traffic</button>
-          <button id="traffic-filter-api" class="filter-chip" type="button">API Only</button>
+          <button
+            id="traffic-filter-all"
+            class="filter-chip active"
+            type="button"
+          >
+            All Traffic
+          </button>
+          <button id="traffic-filter-api" class="filter-chip" type="button">
+            API Only
+          </button>
         </div>
 
         <div class="stats">
@@ -74,7 +97,8 @@
             <p class="eyebrow">Observation UI</p>
             <h3>Requests and responses in real time</h3>
             <p class="hero-subtitle">
-              Inspect live traffic, debug payloads, and trace upstream behavior from one monitoring surface.
+              Inspect live traffic, debug payloads, and trace upstream behavior
+              from one monitoring surface.
             </p>
           </div>
           <div class="hero-meta">
@@ -82,8 +106,18 @@
               <span class="badge">Proxy</span>
               <span class="badge badge-muted">Observer</span>
             </div>
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
-              <span id="theme-toggle-icon" class="theme-toggle-icon" aria-hidden="true">◐</span>
+            <button
+              id="theme-toggle"
+              class="theme-toggle"
+              type="button"
+              aria-label="Toggle dark mode"
+            >
+              <span
+                id="theme-toggle-icon"
+                class="theme-toggle-icon"
+                aria-hidden="true"
+                >◐</span
+              >
               <span id="theme-toggle-label">Dark Mode</span>
             </button>
           </div>
@@ -91,7 +125,10 @@
 
         <section id="empty-state" class="empty panel">
           <h3>No requests yet</h3>
-          <p>Send traffic through the proxy and the transactions will appear here live.</p>
+          <p>
+            Send traffic through the proxy and the transactions will appear here
+            live.
+          </p>
         </section>
 
         <section id="details" class="details hidden">
@@ -134,7 +171,10 @@
               <div class="section-head">
                 <h4>Response Body</h4>
                 <div class="section-actions">
-                  <label id="response-body-preview-toggle-wrap" class="toggle hidden">
+                  <label
+                    id="response-body-preview-toggle-wrap"
+                    class="toggle hidden"
+                  >
                     <input id="response-body-preview" type="checkbox" />
                     <span>Preview</span>
                   </label>
@@ -144,7 +184,10 @@
                   </label>
                 </div>
               </div>
-              <div id="response-body-preview-shell" class="preview-shell hidden"></div>
+              <div
+                id="response-body-preview-shell"
+                class="preview-shell hidden"
+              ></div>
               <pre id="response-body" class="code-block"></pre>
             </article>
           </div>
@@ -154,4 +197,4 @@
 
     <script src="/app.js"></script>
   </body>
-  </html>
+</html>
